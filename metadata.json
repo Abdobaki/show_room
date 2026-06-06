@@ -1,0 +1,8 @@
+{
+  "name": "APEX LUXE",
+  "description": "A premium, hyper-luxury automotive showroom and performance heritage portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
