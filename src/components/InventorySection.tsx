@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { SlidersHorizontal, Trash2, Heart, ShieldAlert, Eye, MessageSquareCode } from 'lucide-react';
 import { Car } from '../types';
-import { INITIAL_CARS } from '../data';
 
 interface InventorySectionProps {
+  cars: Car[];
   initialSearchFilters?: {
     brand: string;
     category: string;
@@ -15,14 +15,12 @@ interface InventorySectionProps {
 }
 
 export default function InventorySection({
+  cars,
   initialSearchFilters,
   onClearInitialFilters,
   onBookTestDriveWithCar,
   onContactConcierge
 }: InventorySectionProps) {
-  // Inventory state loaded from persistent INITIAL_CARS
-  const [cars] = useState<Car[]>(INITIAL_CARS);
-
   // Filter States
   const [selectedYear, setSelectedYear] = useState<string>('All');
   const [selectedMakes, setSelectedMakes] = useState<string[]>([]);

@@ -1,14 +1,16 @@
 import React, { useState } from 'react';
 import { Search, Sparkles, Shield, Trophy, ChevronRight, Compass } from 'lucide-react';
 import { IMAGES } from '../data';
+import { Car } from '../types';
 
 interface HomeSectionProps {
   onSearch: (filters: { brand: string; category: string; price: string; }) => void;
   onExploreCar: (carId: string) => void;
   setActiveTab: (tab: string) => void;
+  cars: Car[];
 }
 
-export default function HomeSection({ onSearch, onExploreCar, setActiveTab }: HomeSectionProps) {
+export default function HomeSection({ onSearch, onExploreCar, setActiveTab, cars }: HomeSectionProps) {
   // Search Form State
   const [selectedBrand, setSelectedBrand] = useState('All Brands');
   const [selectedCategory, setSelectedCategory] = useState('All Categories');
@@ -34,10 +36,7 @@ export default function HomeSection({ onSearch, onExploreCar, setActiveTab }: Ho
         <div className="absolute inset-0 bg-radial-gradient(ellipse at center, transparent 30%, black 100%) pointer-events-none" />
         
         <div className="relative max-w-5xl mx-auto px-6 text-center z-10 flex flex-col items-center">
-          <div className="inline-flex items-center gap-2 bg-red-950/40 border border-red-900/50 px-4 py-1.5 rounded-full mb-6">
-            <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-            <span className="text-[10px] font-bold tracking-[0.2em] text-red-400 uppercase">THE ESTABLISHMENT OF HIGHER DYNAMICS</span>
-          </div>
+          
           
           <h1 className="text-3xl sm:text-5xl md:text-7xl font-sans font-extrabold tracking-tight leading-tight uppercase max-w-4xl">
             PRECISION ENGINEERED <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-red-600">PERFORMANCE</span>
@@ -151,143 +150,57 @@ export default function HomeSection({ onSearch, onExploreCar, setActiveTab }: Ho
 
         {/* Dynamic Highlight Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Veloce GT650 Card */}
-          <div 
-            id="car-card-veloce-gt650"
-            onClick={() => onExploreCar('veloce-gt650')}
-            className="group cursor-pointer bg-zinc-950 border border-zinc-900 overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
-          >
-            <div className="relative h-64 overflow-hidden bg-zinc-900">
-              <img 
-                src={IMAGES.VELOCE_GT650} 
-                alt="Veloce GT650" 
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-              />
-              <div className="absolute top-4 left-4 bg-red-600 text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-1">
-                FEATURED
-              </div>
-            </div>
-            <div className="p-6 space-y-4">
-              <div className="flex justify-between items-start">
-                <div>
-                  <span className="text-[9px] font-semibold tracking-[0.2em] text-zinc-500 uppercase">FERRARI</span>
-                  <h3 className="text-lg font-bold tracking-wide mt-1 text-white group-hover:text-red-500 transition-colors">Veloce GT650</h3>
-                </div>
-                <div className="text-right">
-                  <span className="text-[9px] text-zinc-500 uppercase block font-medium">LIST PRICE</span>
-                  <span className="text-base font-bold text-white">$345,000</span>
+          {cars.filter(c => c.featured).slice(0, 3).map(car => (
+            <div 
+              key={car.id}
+              id={`car-card-${car.id}`}
+              onClick={() => onExploreCar(car.id)}
+              className="group cursor-pointer bg-zinc-950 border border-zinc-900 overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
+            >
+              <div className="relative h-64 overflow-hidden bg-zinc-900">
+                {car.image ? (
+                  <img 
+                    src={car.image} 
+                    alt={`${car.make} ${car.model}`} 
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
+                  />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center text-zinc-700 text-xs uppercase tracking-widest">No Image</div>
+                )}
+                <div className="absolute top-4 left-4 bg-red-600 text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-1">
+                  FEATURED
                 </div>
               </div>
+              <div className="p-6 space-y-4">
+                <div className="flex justify-between items-start">
+                  <div>
+                    <span className="text-[9px] font-semibold tracking-[0.2em] text-zinc-500 uppercase">{car.make}</span>
+                    <h3 className="text-lg font-bold tracking-wide mt-1 text-white group-hover:text-red-500 transition-colors">{car.model}</h3>
+                  </div>
+                  <div className="text-right">
+                    <span className="text-[9px] text-zinc-500 uppercase block font-medium">LIST PRICE</span>
+                    <span className="text-base font-bold text-white">${car.price.toLocaleString()}</span>
+                  </div>
+                </div>
 
-              <div className="grid grid-cols-3 gap-2 border-t border-zinc-900 pt-4">
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">OUTPUT</span>
-                  <span className="text-sm font-bold block text-white mt-0.5">650 HP</span>
-                </div>
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">0-60 MPH</span>
-                  <span className="text-sm font-bold block text-white mt-0.5">2.8s</span>
-                </div>
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">ENGINE</span>
-                  <span className="text-[11px] font-bold block text-white truncate mt-0.5" title="V8 Bi-Turbo">V8 Bi-Turbo</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Apex Spectre Card */}
-          <div 
-            id="car-card-apex-spectre"
-            onClick={() => onExploreCar('apex-spectre')}
-            className="group cursor-pointer bg-zinc-950 border border-zinc-900 overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
-          >
-            <div className="relative h-64 overflow-hidden bg-zinc-900">
-              <img 
-                src={IMAGES.APEX_SPECTRE} 
-                alt="Apex Spectre" 
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-              />
-              <div className="absolute top-4 left-4 bg-yellow-600 text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-1">
-                HYBRID HYPERCAR
-              </div>
-            </div>
-            <div className="p-6 space-y-4">
-              <div className="flex justify-between items-start">
-                <div>
-                  <span className="text-[9px] font-semibold tracking-[0.2em] text-zinc-500 uppercase">LAMBORGHINI</span>
-                  <h3 className="text-lg font-bold tracking-wide mt-1 text-white group-hover:text-red-500 transition-colors">Apex Spectre</h3>
-                </div>
-                <div className="text-right">
-                  <span className="text-[9px] text-zinc-500 uppercase block font-medium">LIST PRICE</span>
-                  <span className="text-base font-bold text-white">$1,200,000</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 border-t border-zinc-900 pt-4">
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">OUTPUT</span>
-                  <span className="text-sm font-bold block text-white mt-0.5">900 HP</span>
-                </div>
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">0-60 MPH</span>
-                  <span className="text-sm font-bold block text-white mt-0.5">2.1s</span>
-                </div>
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">ENGINE</span>
-                  <span className="text-[11px] font-bold block text-white truncate mt-0.5" title="V12 Hybrid">V12 Hybrid</span>
+                <div className="grid grid-cols-3 gap-2 border-t border-zinc-900 pt-4">
+                  <div className="text-center bg-zinc-900/50 p-2">
+                    <span className="text-[10px] text-zinc-500 block">OUTPUT</span>
+                    <span className="text-sm font-bold block text-white mt-0.5">{car.hp} HP</span>
+                  </div>
+                  <div className="text-center bg-zinc-900/50 p-2">
+                    <span className="text-[10px] text-zinc-500 block">0-60 MPH</span>
+                    <span className="text-sm font-bold block text-white mt-0.5">{car.acceleration}</span>
+                  </div>
+                  <div className="text-center bg-zinc-900/50 p-2">
+                    <span className="text-[10px] text-zinc-500 block">ENGINE</span>
+                    <span className="text-[11px] font-bold block text-white truncate mt-0.5" title={car.engine}>{car.engine}</span>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-
-          {/* Pioneer Heritage Card */}
-          <div 
-            id="car-card-pioneer-heritage"
-            onClick={() => onExploreCar('pioneer-heritage')}
-            className="group cursor-pointer bg-zinc-950 border border-zinc-900 overflow-hidden transform hover:-translate-y-1 transition-all duration-300"
-          >
-            <div className="relative h-64 overflow-hidden bg-zinc-900">
-              <img 
-                src={IMAGES.PIONEER_HERITAGE} 
-                alt="Pioneer Heritage" 
-                referrerPolicy="no-referrer"
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
-              />
-              <div className="absolute top-4 left-4 bg-teal-700 text-white text-[9px] font-bold tracking-widest uppercase px-2.5 py-1">
-                LIMITED SERIES
-              </div>
-            </div>
-            <div className="p-6 space-y-4">
-              <div className="flex justify-between items-start">
-                <div>
-                  <span className="text-[9px] font-semibold tracking-[0.2em] text-zinc-500 uppercase">PORSCHE</span>
-                  <h3 className="text-lg font-bold tracking-wide mt-1 text-white group-hover:text-red-500 transition-colors">Pioneer Heritage</h3>
-                </div>
-                <div className="text-right">
-                  <span className="text-[9px] text-zinc-500 uppercase block font-medium">LIST PRICE</span>
-                  <span className="text-base font-bold text-white">$890,000</span>
-                </div>
-              </div>
-
-              <div className="grid grid-cols-3 gap-2 border-t border-zinc-900 pt-4">
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">OUTPUT</span>
-                  <span className="text-sm font-bold block text-white mt-0.5">520 HP</span>
-                </div>
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">0-60 MPH</span>
-                  <span className="text-sm font-bold block text-white mt-0.5">3.4s</span>
-                </div>
-                <div className="text-center bg-zinc-900/50 p-2">
-                  <span className="text-[10px] text-zinc-500 block">ENGINE</span>
-                  <span className="text-[11px] font-bold block text-white truncate mt-0.5" title="Flat-6 Engine">Flat-6 Classic</span>
-                </div>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 

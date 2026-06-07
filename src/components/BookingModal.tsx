@@ -1,16 +1,16 @@
 import React, { useState, useEffect } from 'react';
 import { X, Calendar, Clock, CheckCircle2, ShieldCheck, Car } from 'lucide-react';
 import { Car as CarType, TestDriveBooking } from '../types';
-import { INITIAL_CARS } from '../data';
 
 interface BookingModalProps {
   isOpen: boolean;
   onClose: () => void;
   preSelectedCar?: CarType | null;
+  cars: CarType[];
 }
 
-export default function BookingModal({ isOpen, onClose, preSelectedCar }: BookingModalProps) {
-  const [carsList] = useState<CarType[]>(INITIAL_CARS);
+export default function BookingModal({ isOpen, onClose, preSelectedCar, cars }: BookingModalProps) {
+  const [carsList] = useState<CarType[]>(cars);
   const [selectedCarId, setSelectedCarId] = useState<string>('');
   const [fullName, setFullName] = useState('');
   const [email, setEmail] = useState('');

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Header from './components/Header';
 import HomeSection from './components/HomeSection';
 import InventorySection from './components/InventorySection';
@@ -7,15 +7,20 @@ import ExperienceSection from './components/ExperienceSection';
 import LegacySection from './components/LegacySection';
 import BookingModal from './components/BookingModal';
 import { Car } from './types';
-import { INITIAL_CARS } from './data';
+import { getCars, saveCars } from './data-manager';
 
 export default function App() {
   const [activeTab, setActiveTab] = useState<string>('home');
   const [searchFilters, setSearchFilters] = useState<{ brand: string; category: string; price: string; } | null>(null);
-  
+  const [cars, setCars] = useState<Car[]>(() => getCars());
+
   // Test drive modal controls
   const [bookingModalOpen, setBookingModalOpen] = useState(false);
   const [selectedCarForDrive, setSelectedCarForDrive] = useState<Car | null>(null);
+
+  useEffect(() => {
+    saveCars(cars);
+  }, [cars]);
 
   // Home section searches trigger auto navigation to inventory
   const handleSearchSubmit = (filters: { brand: string; category: string; price: string; }) => {
@@ -25,7 +30,7 @@ export default function App() {
 
   // Quick allocation triggers
   const handleExploreCar = (carId: string) => {
-    const matched = INITIAL_CARS.find(c => c.id === carId);
+    const matched = cars.find(c => c.id === carId);
     if (matched) {
       setSelectedCarForDrive(matched);
       setBookingModalOpen(true);
@@ -44,7 +49,6 @@ export default function App() {
 
   const handleContactConciergeFromSection = (interestText: string) => {
     setActiveTab('legacy');
-    // We can auto-scroll to the contact form by finding the ID
     setTimeout(() => {
       const element = document.getElementById('connect-with-apex');
       if (element) {
@@ -61,7 +65,6 @@ export default function App() {
         activeTab={activeTab} 
         setActiveTab={(tab) => {
           setActiveTab(tab);
-          // If moving away from inventory, clear search parameters
           if (tab !== 'inventory') {
             setSearchFilters(null);
           }
@@ -75,12 +78,14 @@ export default function App() {
           <HomeSection 
             onSearch={handleSearchSubmit} 
             onExploreCar={handleExploreCar} 
-            setActiveTab={setActiveTab} 
+            setActiveTab={setActiveTab}
+            cars={cars}
           />
         )}
 
         {activeTab === 'inventory' && (
           <InventorySection 
+            cars={cars}
             initialSearchFilters={searchFilters}
             onClearInitialFilters={() => setSearchFilters(null)}
             onBookTestDriveWithCar={handleBookTestDriveWithCar}
@@ -160,6 +165,15 @@ export default function App() {
                   Historical Legacy
                 </button>
               </li>
+              <li>
+                <a 
+                  id="footer-nav-admin-btn"
+                  href="/admin"
+                  className="text-zinc-500 hover:text-red-500 transition-colors text-left block"
+                >
+                  Admin Console
+                </a>
+              </li>
             </ul>
           </div>
 
@@ -191,6 +205,7 @@ export default function App() {
         isOpen={bookingModalOpen}
         onClose={() => setBookingModalOpen(false)}
         preSelectedCar={selectedCarForDrive}
+        cars={cars}
       />
     </div>
   );
